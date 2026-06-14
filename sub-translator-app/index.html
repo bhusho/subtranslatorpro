@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubTranslator Pro - Free AI Subtitle Translator</title>
+    <meta name="description" content="A powerful and beautiful subtitle and video translation application. Translate SRT and VTT files into any language instantly using AI.">
+    <meta name="keywords" content="subtitle translator, translate srt, translate vtt, ai subtitle translation, auto subtitle, chatgpt translator">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="SubTranslator Pro - Free AI Subtitle Translator">
+    <meta property="og:description" content="Translate your SRT and VTT subtitle files into any language instantly using AI.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for beautiful UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ph-fill ph-subtitles"></i>
+            <span id="nav-title">SubTranslator Pro</span>
+        </div>
+        <div class="nav-actions">
+            <button id="settings-btn" class="icon-btn" title="Settings">
+                <i class="ph ph-gear"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container glass-panel" style="padding-top: 2rem;">
+        <div class="tabs-wrapper">
+            <div class="tabs">
+                <button class="tab-btn active" id="tab-translator"><i class="ph ph-translate"></i> <span id="text-tab-translator">Translator</span></button>
+                <button class="tab-btn" id="tab-library"><i class="ph ph-magnifying-glass"></i> <span id="text-tab-library">Subtitle Library</span></button>
+                <button class="tab-btn" id="tab-discover"><i class="ph ph-film-strip"></i> <span id="text-tab-discover">Discover</span></button>
+            </div>
+        </div>
+
+        <!-- TRANSLATOR SECTION -->
+        <div id="section-translator" class="tab-content active">
+            <header class="app-header">
+                <h1 id="main-title">Translate Your Subtitles</h1>
+                <p id="main-subtitle">Upload your SRT, VTT, Audio, or Video file to get started.</p>
+            </header>
+
+        <section class="upload-section">
+            <div class="dropzone" id="upload-wrapper">
+                <i class="ph-fill ph-upload-simple upload-icon"></i>
+                <h3 id="drop-title">Select a File to Translate</h3>
+                <p id="drop-desc">Click the button below to upload from your computer</p>
+                <button id="select-file-btn" class="primary-btn upload-btn" style="margin: 1.5rem auto 0;">
+                    <i class="ph ph-folder-open" style="font-size: 1.5rem;"></i>
+                    <span id="btn-select-file">Browse Files</span>
+                </button>
+                <input type="file" id="file-input" accept=".srt,.vtt,.mp4,.mkv,.avi,.mov,.mp3,.wav,.m4a,.aac,.ogg" hidden>
+            </div>
+            <div id="file-info" class="file-info hidden">
+                <i class="ph ph-file-text"></i>
+                <span id="file-name">filename.srt</span>
+                <button id="remove-file-btn" class="icon-btn danger"><i class="ph ph-x"></i></button>
+            </div>
+        </section>
+
+        <section class="translation-controls">
+            <div class="control-group">
+                <label for="target-language" id="label-target-lang">Translate to</label>
+                <div class="custom-select-wrapper">
+                    <select id="target-language" class="glass-select">
+                        <option value="en">English</option>
+                        <option value="si">Sinhala</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ta">Tamil</option>
+                        <!-- Added dynamically via JS -->
+                    </select>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+
+            <button id="translate-btn" class="primary-btn" disabled>
+                <i class="ph ph-translate"></i>
+                <span id="btn-translate-text">Start Translation</span>
+            </button>
+        </section>
+
+            <section class="progress-section hidden" id="progress-section">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p id="progress-text">Translating... 0%</p>
+            </section>
+        </div> <!-- End Translator Section -->
+
+        <!-- SUBTITLE LIBRARY SECTION -->
+        <div id="section-library" class="tab-content hidden">
+            <header class="app-header">
+                <h1 id="lib-title">Find Subtitles</h1>
+                <p id="lib-subtitle">Search and download subtitles for any Movie or TV Series.</p>
+            </header>
+            
+            <div class="search-bar-wrapper">
+                <div class="search-input-group">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="sub-search-input" class="glass-input" placeholder="e.g. Breaking Bad, Inception...">
+                    <button id="sub-search-btn" class="primary-btn search-btn">Search</button>
+                </div>
+            </div>
+
+            <div id="lib-loading" class="hidden" style="text-align: center; margin: 2rem 0; color: var(--accent-color);">
+                <i class="ph ph-spinner ph-spin" style="font-size: 2rem;"></i>
+                <p style="margin-top: 0.5rem;" id="lib-searching-text">Searching Database...</p>
+            </div>
+
+            <div id="lib-error" class="hidden" style="text-align: center; margin: 2rem 0; color: var(--danger);">
+                <p id="lib-error-text">Error finding subtitles.</p>
+            </div>
+
+            <div id="sub-results-grid" class="results-grid">
+                <!-- Populated via JS -->
+            </div>
+        </div> <!-- End Library Section -->
+
+        <!-- DISCOVER SECTION -->
+        <div id="section-discover" class="tab-content hidden">
+            <header class="app-header">
+                <h1 id="disc-title">Discover Movies & TV</h1>
+                <p id="disc-subtitle">Explore trending media, read details, and watch trailers.</p>
+            </header>
+            
+            <div class="search-bar-wrapper">
+                <div class="search-input-group">
+                    <i class="ph ph-film-strip"></i>
+                    <input type="text" id="disc-search-input" class="glass-input" placeholder="Search for movies or shows...">
+                    <button id="disc-search-btn" class="primary-btn search-btn">Search</button>
+                </div>
+            </div>
+
+            <div id="disc-loading" class="hidden" style="text-align: center; margin: 2rem 0; color: var(--accent-color);">
+                <i class="ph ph-spinner ph-spin" style="font-size: 2rem;"></i>
+                <p style="margin-top: 0.5rem;" id="disc-searching-text">Loading Details...</p>
+            </div>
+
+            <div id="disc-error" class="hidden" style="text-align: center; margin: 2rem 0; color: var(--danger);">
+                <p id="disc-error-text">Error finding media.</p>
+            </div>
+
+            <div id="disc-results-grid" class="movie-grid">
+                <!-- Populated via JS -->
+            </div>
+        </div> <!-- End Discover Section -->
+
+    </main>
+
+    <div class="features-section container glass-panel" style="margin-top: 1rem; padding: 2rem;" id="features-container">
+        <h3 style="margin-bottom: 1rem; color: var(--accent-color);" id="features-title">Features & Capabilities</h3>
+        <ul style="list-style: none; color: var(--text-secondary); line-height: 1.8;" id="features-list">
+            <li id="feat1">✅ <strong>Subtitle Translation:</strong> Select SRT or VTT files to translate them instantly for free.</li>
+            <li id="feat2">✅ <strong>Video to Subtitles:</strong> Upload any Video file to automatically extract audio and generate subtitles (Requires OpenAI API Key).</li>
+            <li id="feat3">✅ <strong>Subtitle Library:</strong> Find and download existing subtitles directly from the OpenSubtitles database.</li>
+            <li id="feat4">✅ <strong>Discover Media:</strong> Browse movies and shows, read summaries, and watch official trailers (Requires TMDB API Key).</li>
+        </ul>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay hidden" id="settings-modal">
+        <div class="modal glass-panel">
+            <header class="modal-header">
+                <h2 id="modal-settings-title">Settings</h2>
+                <button class="icon-btn close-modal"><i class="ph ph-x"></i></button>
+            </header>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label id="label-app-lang">App Language</label>
+                    <select id="app-language" class="glass-select">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label id="label-api-provider">Translation Provider</label>
+                    <select id="api-provider" class="glass-select">
+                        <option value="free">Free API (Limited)</option>
+                        <option value="openai">ChatGPT (OpenAI API)</option>
+                    </select>
+                </div>
+                <div class="settings-group hidden" id="api-key-group">
+                    <label id="label-api-key">OpenAI API Key</label>
+                    <input type="password" id="api-key-input" class="glass-input" placeholder="sk-...">
+                    <p class="help-text" id="help-api-key">Your key is stored locally in your browser.</p>
+                </div>
+                <div class="settings-group">
+                    <label id="label-os-key">OpenSubtitles API Key <span style="font-size: 0.8em; color: var(--text-secondary); font-weight: 400;">(Required for Library)</span></label>
+                    <input type="password" id="os-key-input" class="glass-input" placeholder="Your OpenSubtitles API Key">
+                    <p class="help-text" id="help-os-key">Get a free key from <a href="https://www.opensubtitles.com/en/consumers" target="_blank" style="color: var(--accent-color);">OpenSubtitles.com</a></p>
+                </div>
+                <div class="settings-group">
+                    <label id="label-tmdb-key">TMDB API Key <span style="font-size: 0.8em; color: var(--text-secondary); font-weight: 400;">(Required for Discover)</span></label>
+                    <input type="password" id="tmdb-key-input" class="glass-input" placeholder="Your TMDB API Key">
+                    <p class="help-text" id="help-tmdb-key">Get a free key from <a href="https://www.themoviedb.org/settings/api" target="_blank" style="color: var(--accent-color);">TMDB Settings</a></p>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button id="save-settings-btn" class="primary-btn">Save</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Movie Details Modal -->
+    <div class="modal-overlay hidden" id="movie-modal">
+        <div class="modal glass-panel" style="max-width: 800px; width: 95%;">
+            <header class="modal-header">
+                <h2 id="modal-movie-title" style="font-size: 1.5rem;">Movie Title</h2>
+                <button class="icon-btn close-movie-modal"><i class="ph ph-x"></i></button>
+            </header>
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.5rem; max-height: 70vh; overflow-y: auto;">
+                <div id="movie-trailer-container" style="width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden;" class="hidden">
+                    <iframe id="movie-trailer-frame" width="100%" height="100%" src="" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                    <img id="movie-poster-img" src="" alt="Poster" style="width: 150px; border-radius: 12px; object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <div style="flex: 1; min-width: 250px;">
+                        <p id="movie-overview" style="line-height: 1.6; color: var(--text-secondary); margin-bottom: 1rem;">Overview text...</p>
+                        <div style="display: flex; gap: 1rem; color: #fbbf24; font-weight: 600;">
+                            <span id="movie-rating"><i class="ph-fill ph-star"></i> 8.5</span>
+                            <span id="movie-release" style="color: var(--text-secondary);">2023-12-01</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
